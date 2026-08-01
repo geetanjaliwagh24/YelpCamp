@@ -12,12 +12,10 @@
   crossorigin="anonymous">
 
   <!-- MapTiler SDK CSS -->
-  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v1.1.1/maptiler-sdk.css" rel="stylesheet" 
-  crossorigin="anonymous"/>
+  <link href="https://cdn.maptiler.com/maptiler-sdk-js/v1.2.1/maptiler-sdk.css" rel="stylesheet">
 
   <!-- MapTiler SDK JS -->
-  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v1.1.1/maptiler-sdk.umd.min.js"
-  crossorigin="anonymous"></script>
+  <script src="https://cdn.maptiler.com/maptiler-sdk-js/v1.2.1/maptiler-sdk.umd.min.js"></script>
 
   <!-- Optional additional CSS -->
   <link rel="stylesheet" href="/stylesheets/stars.css"
@@ -66,33 +64,6 @@
             fileChosen.textContent = "No files chosen";
           }
         });
-      }
-
-      // Initialize Map if map container exists
-      const mapElement = document.getElementById('map');
-      const campgroundDataScript = document.getElementById('campground-data');
-
-      if (mapElement && campgroundDataScript && typeof maptilersdk !== 'undefined') {
-        const campground = JSON.parse(campgroundDataScript.textContent);
-        maptilersdk.config.apiKey = '<%- process.env.MAPTILER_API_KEY %>';
-
-        // Make sure coordinates exist and are valid
-        if (campground.coordinates && Array.isArray(campground.coordinates) && campground.coordinates.length === 2) {
-          const map = new maptilersdk.Map({
-            container: 'map',
-            style: maptilersdk.MapStyle.BRIGHT,
-            center: [campground.coordinates[0], campground.coordinates[1]], // [lng, lat]
-            zoom: 10
-          });
-
-          new maptilersdk.Marker()
-            .setLngLat([campground.coordinates[0], campground.coordinates[1]])
-            .setPopup(
-              new maptilersdk.Popup({ offset: 25 })
-                .setHTML(`<h3>${campground.title}</h3><p>${campground.location}</p>`)
-            )
-            .addTo(map);
-        }
       }
     });
   </script>

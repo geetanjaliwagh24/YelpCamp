@@ -5,8 +5,20 @@ const { cloudinary } = require("../cloudinary");
 
 
 module.exports.index = async (req, res) => {
-    const campgrounds = await Campground.find({});
-    res.render('campgrounds/index', { campgrounds })
+    const page = parseInt(req.query.page) || 1;
+    const limit = 20;
+    const skip = (page - 1) * limit;
+
+    const totalCampgrounds = await Campground.countDocuments();
+    const totalPages = Math.ceil(totalCampgrounds / limit);
+
+    // Paginated list for display
+    const campgrounds = await Campground.find({}).skip(skip).limit(limit);
+
+    // All campgrounds with coordinates only — for the cluster map
+    const allCampgrounds = await Campground.find({}, 'title location geometry _id');
+
+    res.render('campgrounds/index', { campgrounds, allCampgrounds, totalCampgrounds, page, totalPages });
 }
 
 module.exports.renderNewForm = (req, res) => {

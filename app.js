@@ -92,9 +92,16 @@ const styleSrcUrls = [
     "https://cdn.maptiler.com/", 
 ];
 const connectSrcUrls = [
-    "https://api.maptiler.com/", 
+    "https://api.maptiler.com/",
+    "https://*.maptiler.com/",
+    "https://api2.maptiler.com/",
+    "https://cdn.jsdelivr.net",
 ];
-const fontSrcUrls = [];
+const fontSrcUrls = [
+    "https://fonts.gstatic.com/",
+    "https://api.maptiler.com/",
+    "https://*.maptiler.com/",
+];
 app.use(
     helmet.contentSecurityPolicy({
         directives: {
@@ -102,16 +109,17 @@ app.use(
             connectSrc: ["'self'", ...connectSrcUrls],
             scriptSrc: ["'unsafe-inline'", "'self'", ...scriptSrcUrls],
             styleSrc: ["'self'", "'unsafe-inline'", ...styleSrcUrls],
-            workerSrc: ["'self'", "blob:"],
+            workerSrc: ["'self'", "blob:", "https://cdn.maptiler.com/"],
             objectSrc: [],
             imgSrc: [
                 "'self'",
                 "blob:",
                 "data:",
-                "https://res.cloudinary.com/drqwcdt7v/", //SHOULD MATCH YOUR CLOUDINARY ACCOUNT! 
+                "https://res.cloudinary.com/drqwcdt7v/", //SHOULD MATCH YOUR CLOUDINARY ACCOUNT!
                 "https://picsum.photos/",
                 "https://images.unsplash.com/",
                 "https://api.maptiler.com/",
+                "https://*.maptiler.com/",
                 "http://157.33.245.95/32:3000"
             ],
             fontSrc: ["'self'", ...fontSrcUrls],
@@ -131,6 +139,7 @@ app.use((req, res, next) => {
     res.locals.currentUser = req.user;
     res.locals.success = req.flash('success');
     res.locals.error = req.flash('error');
+    res.locals.maptilerApiKey = process.env.MAPTILER_API_KEY;
     next();
 });
 
